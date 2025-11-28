@@ -1,0 +1,13 @@
+venv/
+newenv/
+__pycache__/
+*.wav
+*.avi
+*.mp4
+*.pyd
+*.dll
+*.h5
+*.ckpt
+*.onnx
+*.json
+dataset/
