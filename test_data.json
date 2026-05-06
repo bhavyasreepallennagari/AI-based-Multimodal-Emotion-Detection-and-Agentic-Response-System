@@ -1,0 +1,14 @@
+[
+  {
+    "text": "I feel very sad today",
+    "audio": "sad.wav",
+    "image": "sad_face.jpg",
+    "label": "Sad"
+  },
+  {
+    "text": "I am so happy!",
+    "audio": "happy.wav",
+    "image": "happy_face.jpg",
+    "label": "Happy"
+  }
+]

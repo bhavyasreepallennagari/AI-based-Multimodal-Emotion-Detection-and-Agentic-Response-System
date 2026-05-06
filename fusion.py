@@ -1,26 +1,17 @@
-import os
-from groq import Groq
+def fuse(video_emotion, audio_emotion, audio_conf):
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+    print(f"\n🧠 Fusion → Video:{video_emotion}, Audio:{audio_emotion}")
 
-def fuse_emotions(video_emotion, audio_emotion):
-
-    if video_emotion == "No Face Detected":
-        return audio_emotion
-
+    # Same → return
     if video_emotion == audio_emotion:
         return video_emotion
 
-    prompt = f"""
-    Facial emotion: {video_emotion}
-    Vocal emotion: {audio_emotion}
+    # Audio strong → trust audio
+    if audio_conf > 0.7:
+        return audio_emotion
 
-    Based on both signals, determine the overall emotional state in one word.
-    """
+    # Video strong → trust video
+    if video_emotion in ["Angry","Sad","Fear"]:
+        return video_emotion
 
-    response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-    )
-
-    return response.choices[0].message.content.strip()
+    return audio_emotion
