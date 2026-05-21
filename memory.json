@@ -2,9 +2,14 @@
   "user1": [
     "Sad",
     "Sad",
-    "Sad",
     "Angry",
-    "Happy"
+    "Happy",
+    "Neutral",
+    "Neutral",
+    "Sad",
+    "Sad",
+    "Sad",
+    "Fear"
   ],
   "2": [
     "fear",
